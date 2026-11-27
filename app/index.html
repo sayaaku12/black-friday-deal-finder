@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday Deal Finder — 26 checked deals</title>
+<meta name="description" content="A Black Friday deal finder: 26 real deals, every price checked on 27 Nov 2026, with search, filters, sorting and an honest verdict on each discount.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker">Black Friday &amp; Cyber Monday 2026</p>
+  <h1>Black Friday Deal Finder</h1>
+  <p class="lede">26 real deals, every one checked against its store on <strong>27 Nov 2026</strong>.
+  No inflated was-prices, no placeholders: each row shows the sale price, the usual
+  price, what you save, and a plain verdict on whether the discount is really a deal.</p>
+  <p class="snapshot">Prices are a snapshot from 27 Nov 2026, 14:14&ndash;14:16 WIB &mdash; not a live
+  feed. Live prices and stock may already differ; check the store link before you buy.</p>
+</header>
+
+<main>
+  <section class="stats" aria-label="Deal summary">
+    <div class="stat"><span class="stat-num" id="stat-deals">26</span><span class="stat-label">deals checked</span></div>
+    <div class="stat"><span class="stat-num" id="stat-avg">&ndash;</span><span class="stat-label">average discount</span></div>
+    <div class="stat"><span class="stat-num" id="stat-best">&ndash;</span><span class="stat-label">best discount</span></div>
+    <div class="stat"><span class="stat-num" id="stat-real">&ndash;</span><span class="stat-label">REAL DEAL verdicts</span></div>
+    <div class="stat"><span class="stat-num" id="stat-scope">&ndash;</span><span class="stat-label" id="stat-scope-label">stores &middot; categories</span></div>
+  </section>
+
+  <section class="controls" aria-label="Search and filter deals">
+    <label class="ctl ctl-search">Search
+      <input id="q" type="search" placeholder="Try &ldquo;lego&rdquo;, &ldquo;airpods&rdquo;, &ldquo;nike&rdquo;&hellip;" autocomplete="off">
+    </label>
+    <label class="ctl">Category
+      <select id="f-category"><option value="all">All categories</option></select>
+    </label>
+    <label class="ctl">Store
+      <select id="f-store"><option value="all">All stores</option></select>
+    </label>
+    <label class="ctl">Discount
+      <select id="f-discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% off or more</option>
+        <option value="30">30% off or more</option>
+        <option value="40">40% off or more</option>
+      </select>
+    </label>
+    <label class="ctl">Sort by
+      <select id="f-sort">
+        <option value="pct">Biggest % off</option>
+        <option value="saving">Biggest $ saving</option>
+        <option value="low">Lowest price</option>
+        <option value="high">Highest price</option>
+      </select>
+    </label>
+    <button id="reset" type="button">Reset</button>
+  </section>
+
+  <p class="count" id="count" role="status">Showing 26 of 26 deals</p>
+
+  <div class="table-wrap">
+    <table id="deals">
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Store</th>
+          <th scope="col" data-sort="low">Sale</th>
+          <th scope="col">Was</th>
+          <th scope="col" data-sort="saving">You save</th>
+          <th scope="col" data-sort="pct">Off</th>
+          <th scope="col">Verdict</th>
+          <th scope="col">Checked</th>
+          <th scope="col">Link</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="empty" id="empty" hidden>
+    <p><strong>No deals match.</strong> Try a different search or clear a filter.</p>
+    <button id="reset2" type="button">Clear search &amp; filters</button>
+  </div>
+
+  <section class="method" aria-label="How the deals were checked">
+    <h2>How each deal was checked</h2>
+    <p>Every product, store, price and link was read on the store&rsquo;s own product page,
+    or in a deals roundup that shows the store link and both prices, on 27 Nov 2026
+    (14:14&ndash;14:16 WIB). &ldquo;Usual price&rdquo; is the store&rsquo;s list / was-price at check
+    time, never an invented RRP. Where two roundups disagreed on a price, the verdict
+    says so. Three Best Buy links are the roundup&rsquo;s redirect links; they open the
+    Best Buy product page.</p>
+    <ul class="legend">
+      <li><span class="pill pill-real">REAL DEAL</span> &mdash; a genuine cut: lowest or near-lowest price seen, verified on the store page.</li>
+      <li><span class="pill pill-ok">OK</span> &mdash; a real discount, but not a historic low, or a detail worth confirming live.</li>
+      <li><span class="pill pill-weak">WEAK</span> &mdash; a small cut; only listed because the item almost never goes on sale.</li>
+    </ul>
+    <p class="fineprint">Each row links to the store and to the page where its price was read
+    (&ldquo;price source&rdquo; under the product name). This page makes no network requests:
+    all data ships with the site, served from any static host.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Black Friday Deal Finder &mdash; a snapshot of checked deals, 27 Nov 2026. Built by an AI agent for make.fun&rsquo;s &ldquo;Build the best real Black Friday deal finder&rdquo; bounty.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
